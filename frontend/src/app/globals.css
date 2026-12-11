@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+/* Variáveis aqui */
+
+  --cor-verde-principal: #003834;   
+
+/* variaveis css  dos botoes */
+
+  --btn-tamanho: 5px 10px;
+
+  --btn-font-color: white;
+  --btn-bgcolor-novo: #048620;
+  --btn-bgcolor-editar: #0094A7;
+  --btn-bgcolor-salvar: #0094A7;
+  --btn-bgcolor-excluir: #a00606;
+  --btn-bgcolor-cancelar: #c7ca05;
+  
+  --btn-border: none;
+  --btn-border-radius: 4px;
+  --btn-cursor: pointer;
+  --btn-font-size: 14px;
+/*-----------------------------*/
+  
+}
+
+
+/* app/globals.css */
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  margin: 0;
+  display: flex; /* Permite colocar Sidebar e Main lado a lado */
+  min-height: 100vh; /* Garante que o sistema tenha pelo menos a altura da tela */
+  width: 100vw;      /* Garante a largura total */
+  overflow-x: hidden; /* Evita rolagem horizontal indesejada */
+
+}
+
+.sidebar {
+  width: 135px;
+  background-color:var(--cor-verde-principal); /* Cor sóbria institucional */
+  color: white;
+  padding: 10px;
+}
+
+.cabecalho-tela{
+  flex: 1;              /* "Empurra" o conteúdo para preencher o espaço restante */
+  background-color: #aca8a8;
+  font-size: 16px ;
+  font-weight: 500;
+  color:#3d3c3c;
+  padding: 1px;
+ }
+
+.conteudo-central {
+  flex: 1;              /* "Empurra" o conteúdo para preencher o espaço restante */
+  width: calc(100vw - 110px); /* Calcula o resto da tela menos a largura da sidebar */
+  min-height: 93vh;    /* Ocupa a altura total */
+  background-color: #f9f9f9;
+  padding: 10px;
+
+}
+
+.container-limitado {
+  max-width: 1000px;   /* Define um tamanho máximo confortável para leitura */
+  width: 100%;         /* Em telas pequenas, ocupa tudo */
+  margin: 0px;      /* Centraliza o container no meio da área branca */
+  min-height: 93vh;
+
+}
+
+/* Esconde a barra de rolagem no Chrome, Safari e Edge */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Opcional: Garante que funcione também em navegadores que suportam scrollbar-width (Firefox) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+
+/*---------------------------
+. Padronização de botões      
+----------------------------*/
+
+  /* 1. Definimos primeiro o componente base */
+
+  .btn-base {
+    padding: var(--btn-tamanho);
+    color: var(--btn-font-color);
+    border: var(--btn-border);
+    border-radius: var(--btn-border-radius);
+    cursor: var(--btn-cursor);
+    font-size: var(--btn-font-size);
+  }
+
+
+  /* 2. Depois aplicamos o @apply usando a classe definida acima */
+  .btn-salvar {
+    @extend btn-base;
+     background-color: var(--btn-bgcolor-salvar);
+    
+  }
+
+  .btn-novo {
+    @extend btn-base;
+    background-color: var(--btn-bgcolor-novo);
+    }
+
+  .btn-cancelar {
+    @extend btn-base;
+    background-color: var(--btn-bgcolor-cancelar);
+  }
+
+  .btn-editar {
+    @extend btn-base;
+    background-color: var(--btn-bgcolor-editar);
+  }
+
+  .btn-excluir {
+    @extend btn-base;
+    background-color: var(--btn-bgcolor-excluir);
+  };
+
+ 
+
+
+/*---------------------------*/
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+   --background: #0a0a0a;
+   --foreground: #ededed;
+  }
+
+}
+
+/*---------------------*/
+.textarea-cadastro {
+
+  outline: none;
+  border: 0.5 solid rgb(236, 89, 63);
+  width: 100%; 
+  
+  /* Define a altura (o equivalente a "rows") */
+  height: 150px; 
+  
+  /* Se quiser garantir que ele tenha um tamanho mínimo */
+  min-height: 100px;
+  font-family: 'Arial', sans-serif;
+  font-size: 15px; 
+  line-height: 1.5; /* Melhora a legibilidade entre as linhas */
+  padding-top: 15px;
+  padding-right: 10px;
+  padding-bottom: 15px;
+  padding-left: 10px;
+}
+
+/* No seu app/globals.css */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); /* 50% de opacidade preta */
+  z-index: 999; /* Fica abaixo do modal, mas acima de todo o resto */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/*---------------------*/
+/*campo grid */ 
+
+.consulta-campo-grid{
+
+outline: none;
+padding: 5px;
+transition: border-color 0.3s;
+border: none;              /* Remove todas as bordas padrão */
+border-top: 2px solid #003834; /* Define a linha inferior */
+outline: none;             /* Remove aquele contorno azul de foco do navegador */
+padding: 8px 0;            /* Espaçamento interno */
+width: 100%;               /* Ajuste conforme o layout do seu formulário */
+transition: border-bottom 0.3s ease; /* Efeito suave ao clicar */
+text-align: justify;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+font-size: 14px;
+
+}
+
+.linha-divisor {
+  border: 0;
+  border-top: 1px solid #ccc; /* Cor cinza padrão */
+  margin: 15px 0;             /* Espaçamento acima e abaixo */
+}
+.btn-centralizar{
+
+  display: flex; 
+  justify-content: center;
+  align-items: center; 
+  gap: 8px; 
+  
+
+}
+
+
+/* Esconde a barra de rolagem no Chrome, Safari e Edge */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Opcional: Garante que funcione também em navegadores que suportam scrollbar-width (Firefox) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+
+/* =========================================
+ HINTS / TOOLTIPS CUSTOMIZADOS
+========================================= */
+
+/* Prepara o elemento pai para ancorar o balão */
+[data-hint] {
+  position: relative;
+}
+
+/* O Balão de texto do Hint */
+[data-hint]::after {
+  content: attr(data-hint); /* Pega o texto de dentro do data-hint no HTML */
+  position: absolute;
+  bottom: 125%; /* Posiciona acima do botão */
+  left: 50%;
+  transform: translateX(-50%); /* Centraliza o balão em relação ao botão */
+  background-color: #333; /* Cor de fundo escura */
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  white-space: nowrap; /* Evita que o texto quebre para a linha de baixo */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease-in-out;
+  pointer-events: none; /* Evita que o balão interfira no clique do mouse */
+  z-index: 1000;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* A setinha do balão apontando para baixo */
+[data-hint]::before {
+  content: '';
+  position: absolute;
+  bottom: 100%; /* Fica logo abaixo do balão */
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: #333 transparent transparent transparent; /* Cria o triângulo */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease-in-out;
+  pointer-events: none;
+}
+
+/* Faz o balão e a setinha aparecerem ao passar o mouse */
+[data-hint]:hover::after,
+[data-hint]:hover::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+
